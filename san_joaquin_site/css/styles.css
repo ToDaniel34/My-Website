@@ -1,0 +1,160 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+header {
+    background: #35424a;
+    color: #ffffff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+}
+
+nav {
+    margin: 20px 0;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 15px;
+}
+
+nav a:hover {
+    background: #e8491d;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+}
+
+footer {
+    background: #35424a;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Responsive navigation toggle (small screens) */
+@media (max-width: 700px) {
+    /* Expect markup: input#nav-toggle + label.nav-toggle-label + nav */
+    /* Hide the native nav by default; show when toggle is checked */
+    nav {
+        display: none;
+        width: 100%;
+        background: #35424a;
+        padding: 0.5rem 0;
+    }
+
+    /* Show the label (hamburger) */
+    .nav-toggle-label {
+        display: inline-block;
+        cursor: pointer;
+        padding: 10px 12px;
+        margin-top: 8px;
+        border-radius: 6px;
+        margin-bottom: 6px;
+    }
+
+    /* The three-bar icon */
+    .nav-toggle-label .bar {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #ffffff;
+        margin: 4px 0;
+        transition: transform 240ms ease, opacity 180ms ease;
+    }
+
+    /* Visually hide the actual checkbox but keep it accessible */
+    .nav-toggle {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+
+    /* When the checkbox is checked, show the nav and transform the icon to an "X" */
+    .nav-toggle:checked + .nav-toggle-label + nav {
+        display: block;
+    }
+
+    /* Stack the nav links vertically and make them touch-friendly */
+    .nav-toggle:checked + .nav-toggle-label + nav a {
+        display: block;
+        padding: 12px 18px;
+        border-top: 1px solid rgba(255,255,255,0.06);
+        font-size: 1rem;
+    }
+
+    /* Icon -> transform into an X when checked */
+    .nav-toggle:checked + .nav-toggle-label .bar:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+    }
+    .nav-toggle:checked + .nav-toggle-label .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .nav-toggle:checked + .nav-toggle-label .bar:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Improve label hit area and place it inline with the header center */
+    .nav-toggle-label {
+        background: transparent;
+    }
+
+    /* Ensure nav links are readable on dark background */
+    nav a {
+        color: #ffffff;
+    }
+}
+
+/* dropdown: show submenu on hover/focus */
+ .nav-list { position: relative; } /* ensure submenu can be positioned */
+ .dropdown { position: relative; }
+
+ .dropdown-menu {
+     display: none;
+     position: absolute;
+     top: 100%;
+     left: 0;
+     background: #ffffff;
+     box-shadow: 0 2px 6px rgba(12,18,30,0.08);
+     border-radius: 6px;
+     padding: .25rem 0;
+     list-style: none;
+     min-width: 160px;
+     z-index: 20;
+ }
+
+ /* show submenu on hover or when focused (keyboard accessibility) */
+ .dropdown:hover .dropdown-menu,
+ .dropdown:focus-within .dropdown-menu {
+     display: block;
+ }
+
+ .dropdown-menu li a,
+ .dropdown-menu li .disabled {
+     display: block;
+     padding: .5rem .9rem;
+     color: #111;
+     text-decoration: none;
+     white-space: nowrap;
+ }
+
+ .dropdown-menu li a:hover,
+ .dropdown-menu li a:focus {
+     background: #f0f6ff;
+ }

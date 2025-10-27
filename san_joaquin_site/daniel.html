@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fossil Threads in the Web of Life - San Joaquin Valley Town Hall</title>
+  <link rel="icon" href="images/favicon.ico" />
+  <style>
+    /* refreshed layout & visual styles */
+    :root{
+      --max-width:1100px;
+      --gap:1.25rem;
+      --accent:#0b63c6;
+      --muted:#6b7280;
+      --bg:linear-gradient(180deg,#f7f9fc,#eef4ff);
+      --card:#ffffff;
+      --radius:12px;
+      --shadow: 0 6px 20px rgba(12,18,30,0.08);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#0f1720;
+      line-height:1.6;
+      display:flex;
+      justify-content:center;
+      padding:2.25rem 1rem;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    /* header: logo + title layout */
+    header{
+      text-align:center;
+      margin-bottom:var(--gap);
+      display:flex;
+      flex-direction:column;
+      gap:.5rem;
+      align-items:center;
+    }
+
+    @media(min-width:760px){
+      header{
+        flex-direction:row;
+        align-items:center;
+        justify-content:space-between;
+      }
+    }
+
+    .logo {
+      height:72px;
+      width:auto;
+      display:block;
+      margin:0;
+      flex:0 0 auto;
+    }
+
+    .header-title {
+      display:flex;
+      flex-direction:column;
+      gap:.15rem;
+      align-items:center;
+      flex:1 1 auto;
+    }
+
+    @media(min-width:760px){
+      .header-title{ align-items:flex-start; margin-left:1rem }
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(1.2rem,2.8vw,1.9rem);
+      letter-spacing:0.2px;
+      color: #06203a;
+      font-weight:700;
+    }
+
+    .lead{
+      margin:0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    nav{
+      margin-top:0.5rem;
+      display:flex;
+      justify-content:center;
+    }
+
+    .nav-list{
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .nav-list a, .dropbtn {
+      display:inline-block;
+      padding:.5rem .85rem;
+      color:var(--accent);
+      text-decoration:none;
+      border-radius:8px;
+      font-weight:600;
+      font-size:1rem;
+    }
+
+    .nav-list a[aria-current="page"],
+    .nav-list a.active {
+      background:var(--accent);
+      color:#fff;
+      box-shadow: 0 2px 8px rgba(11,99,198,0.12);
+    }
+
+    /* nav toggle base (hidden by default on wide screens) */
+    .nav-toggle { position: absolute; left: -9999px; }
+    .nav-toggle-label { display: none; }
+
+    /* small-screen toggle: hamburger -> X and show nav */
+    @media (max-width: 700px) {
+      .nav-toggle-label {
+        display:inline-block;
+        cursor:pointer;
+        width:44px;
+        height:36px;
+        padding:6px;
+        margin-left:8px;
+        border-radius:8px;
+        background:transparent;
+      }
+      .nav-toggle-label .bar {
+        display:block;
+        width:26px;
+        height:2px;
+        background:var(--accent, #0b63c6);
+        margin:4px auto;
+        transition: transform 240ms ease, opacity 180ms ease;
+      }
+
+      /* hide the nav by default on small screens */
+      nav {
+        display:none;
+        width:100%;
+      }
+
+      /* when checked, show nav and transform icon to X */
+      .nav-toggle:checked + .nav-toggle-label + nav {
+        display:block;
+      }
+
+      .nav-toggle:checked + .nav-toggle-label .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+      .nav-toggle:checked + .nav-toggle-label .bar:nth-child(2) {
+        opacity: 0;
+      }
+      .nav-toggle:checked + .nav-toggle-label .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      /* stack nav items for touch */
+      nav .nav-list {
+        flex-direction: column;
+        gap: 0;
+        padding: 0.25rem 0;
+      }
+      nav .nav-list li a,
+      nav .nav-list li .dropbtn,
+      nav .nav-list li .disabled {
+        display:block;
+        padding:12px 16px;
+        border-top:1px solid rgba(10,20,40,0.04);
+      }
+    }
+
+    /* main area: grid layout */
+    main{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:1.5rem;
+      align-items:start;
+    }
+
+    @media (max-width:900px){
+      main{ grid-template-columns: 1fr; }
+    }
+
+    .content{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:1.6rem;
+      box-shadow:var(--shadow);
+      min-width:0;
+      overflow:hidden;
+    }
+
+    .content h2{
+      margin-top:0;
+      color:#07203a;
+      font-size:1.5rem;
+      letter-spacing:0.2px;
+    }
+
+    .feature-img{
+      width:100%;
+      height:auto;
+      max-height:360px;
+      object-fit:cover;
+      border-radius:10px;
+      display:block;
+      margin:0.9rem 0 1.1rem;
+      box-shadow:0 6px 18px rgba(12,18,30,0.08);
+    }
+
+    .content p{
+      color:#163046;
+      margin:0 0 1rem 0;
+      font-size:1rem;
+    }
+
+    .content h3{
+      margin-top:1.25rem;
+      color:#0b3b61;
+      font-size:1.125rem;
+    }
+
+    /* sidebar: cards and sticky behavior */
+    .sidebar{
+      align-self:start;
+      background:transparent;
+    }
+
+    .card{
+      padding:1rem;
+      background:var(--card);
+      border-radius:10px;
+      border:1px solid rgba(10,20,40,0.04);
+      box-shadow:0 6px 18px rgba(12,18,30,0.04);
+      margin-bottom:1rem;
+    }
+
+    .card h3{ margin:0 0 .5rem 0; color:#07203a }
+    .card p{ margin:.25rem 0; color:var(--muted) }
+
+    /* make sidebar sticky on wide screens */
+    @media(min-width:900px){
+      .sidebar{ position:sticky; top:1.6rem; height:fit-content; }
+    }
+
+    footer{
+      margin-top:var(--gap);
+      text-align:center;
+      color:var(--muted);
+      font-size:.95rem;
+      padding:1rem 0 0;
+    }
+
+    /* small-screen tweaks */
+    @media (max-width:520px){
+      .nav-list a{ padding:.45rem .5rem; font-size:.95rem }
+      header{ padding:0 .25rem }
+      .feature-img{ max-height:240px; border-radius:8px; }
+      main{ gap:1rem; }
+    }
+
+    /* ensure submenu positions relative to the nav item */
+    .nav-list { position: relative; }
+    .dropdown { position: relative; }
+
+    /* submenu (hidden by default) */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--card, #fff);
+      box-shadow: 0 6px 18px rgba(12,18,30,0.08);
+      border-radius: 8px;
+      padding: .25rem 0;
+      margin: 6px 0 0 0;
+      list-style: none;
+      min-width: 160px;
+      z-index: 30;
+    }
+
+    .dropdown-menu li a,
+    .dropdown-menu li .disabled {
+      display: block;
+      padding: .5rem .9rem;
+      color: #111;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .dropdown-menu li a:hover,
+    .dropdown-menu li a:focus {
+      background: #f0f6ff;
+    }
+
+    /* show submenu on mouse hover or keyboard focus */
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="document">
+    <header role="banner">
+      <img class="logo" src="images/logo.gif" alt="San Joaquin Valley Town Hall logo">
+      <div class="header-title">
+        <h1>San Joaquin Valley Town Hall</h1>
+        <p class="lead">Bringing cutting-edge speakers to the valley</p>
+      </div>
+
+      <!-- nav toggle for small screens -->
+      <input id="nav-toggle" class="nav-toggle" type="checkbox" />
+      <label class="nav-toggle-label" for="nav-toggle" aria-hidden="true">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </label>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="dropdown">
+            <button class="dropbtn" aria-haspopup="true" aria-expanded="false">Speakers ▾</button>
+            <ul class="dropdown-menu" aria-label="Speakers menu">
+              <li><a href="sampson.html">Scott Sampson</a></li>
+              <li><a href="daniel.html">Daniel Christofi</a></li>
+            </ul>
+          </li>
+          <li><a href="#tickets">Get Tickets</a></li>
+          <li><a href="#member">Become a Member</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="content" aria-labelledby="main-title">
+        <h2 id="main-title">Who is Daniel Christofi</h2>
+        <img class="feature-img" src="images/IMG2.jpg" alt="Scott Sampson">
+        
+        <p>Daniel is a 21 year old studen-athlete of Catawba's Men's Soccer and is a senior majoring in Information Systems & Technology</p>
+
+        <h3>About Daniel</h3>
+        <p>Daniel is from a small island in the Mediterrenean Sea called Cyprus. Daniel Fell in love with Soccer when he was young. When he became older he falled again but now this time not with a sport, but with Technology</p>
+
+        <p>Age 16 he won the Cypriot National Award for Best Young Programmer by helping develop an app that helps students organize their study schedules.</p>
+        
+      </section>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h3>Lecture Notes</h3>
+          <h4>Event change for November</h4>
+          <p>SJV Town Hall is pleased to announce the addition of award-winning author Andrew Ross Sorkin. The appearance of previously scheduled speaker, Greg Mortenson, has been postponed.</p>
+        </div>
+
+        <div class="card">
+          <h3>Day, time, and location</h3>
+          <p>All one-hour lectures are on the second Wednesday of the month beginning at 10:30 a.m. at William Saroyan Theatre, 700 M Street, Fresno, CA.</p>
+        </div>
+
+        <div class="card">
+          <h4>Contact</h4>
+          <p style="margin:.25rem 0">info@sjvtownhall.org</p>
+          <p style="margin:.25rem 0">(555) 123-4567</p>
+        </div>
+         <div class="card">
+          <h3>You Can find Daniel in social media</h3>
+          <p>IG: danielchristofi</p>
+          <p>FB:Daniel Christofi</p>
+          <p>LinkedIn: Daniel Christofi</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © San Joaquin Valley Town Hall — All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>
